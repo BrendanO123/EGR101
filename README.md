@@ -1,9 +1,12 @@
 # Red Wolf Feeder
 
+# Use
+
+# Updating the Code
 ## Disclaimer!
 **This project is meant to function semi-autonomously with human input only necessary through the physical interface panel on the device. It is not typically necessary to change the code in this repository.**
 
-## Reasons for use
+## Reasons for Updating
 One of the main reasons you may want to adjust the code is to test if the delay configuration dial is working correctly or adjust the range of values it chooses from. Follow the instructions below to set up the IDE, run the debugging code, update the settings, and reupload the code. If you simply want to update the settings, you can skip running the debugging code.
 
 ## Setup
@@ -48,7 +51,7 @@ One of the main reasons you may want to adjust the code is to test if the delay 
 
 ## Using the Delay Debug Code
 This project comes with another `.ino` file in addition to the main application found at [src/main/DelayDebug/DelayDebug.ino](src/main/DelayDebug/DelayDebug.ino). This is used to give a live readout of the values the code understands the delay dial to be representing depending on the settings and the angle of the dial. These settings are found [here](src/main/EGR101Lib/Settings.h), and will need you to repeat steps 4 and 5 of [section two](ReadME.md#2-install-arduino-ide-and-libraries) as well as reupload the code as described [above](ReadME.md#summary-on-uploading-code)
-## 4. Check the delay dial
+## 4. Check the Delay Dial
 
 1. Open and upload `src/main/DelayDebug/DelayDebug.ino` as described above.
 2. Open **Tools > Serial Monitor**.
