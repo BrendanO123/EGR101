@@ -10,7 +10,7 @@ using namespace std;
 int delaySeconds;
 
 inline void sleep(int seconds){
-    for(int i = 0; i < seconds >> 3; i++){
+    for(int i = 0; i < (seconds >> 3); i++){
         LowPower.powerDown(SLEEP_8S, ADC_OFF, BOD_OFF);
     }
     for(int i = 0; i < (seconds & 7); i++){
@@ -27,12 +27,14 @@ void setup() {
     digitalWrite(uselessMachineReleaseReadyLED, LOW);
 
     pinMode(speakerHigh, OUTPUT);
+    pinMode(speakerMosfet, OUTPUT);
     pinMode(solenoidMosfet, OUTPUT);
     pinMode(delayPotentMosfet, OUTPUT);
 
     digitalWrite(delayPotentMosfet, LOW);
     digitalWrite(solenoidMosfet, LOW);
     digitalWrite(speakerHigh, LOW);
+    pinMode(speakerMosfet, LOW);
 
     pinMode(delayDialWiperPin, INPUT);
     int delay = EGR101Lib::readDelayConfig();
@@ -47,9 +49,11 @@ void release(){
     delay(releaseDurationMillis);
     digitalWrite(solenoidMosfet, LOW);
 
+    digitalWrite(speakerMosfet, HIGH);
     tone(speakerHigh, soundFrequency);
     delay(soundDurationMillis);
     noTone(speakerHigh);
+    digitalWrite(speakerMosfet, LOW);
 }
 
 void loop(){}
