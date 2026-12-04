@@ -1,10 +1,22 @@
 # Red Wolf Feeder
 
+# Interface Panel Layout
+![Interface Panel](Img/Interface%20Panel.png)
+
 # Use
-Ensure the power switch is set to ON. Set the delay dial to the correct time (only needs to be done once), see also [the delay configuration helper code usage below](#using-the-delay-debug-code). Press and hold the boot button until the green LED flashes. Then close the lid and leave. If the red LED does not instantly turn on when the button is pressed, there is no power in the circuit and the battery may be dead. 
+Open the lid and unscrew the cap on the electronics box. Ensure the power switch is set to ON. Set the delay dial to the correct time (only needs to be done once), see also [the delay configuration helper code usage below](#using-the-delay-debug-code). Press and hold the boot button until the green "ready indicator" LED flashes. Replace the cap, close the lid, and leave. If the red "power indicator" LED does not instantly turn on when the button is pressed, there is likely no power in the circuit and the battery may be dead. 
 
 ## Replacing the Battery
-To replace the battery, open the lid and unscrew the cap on the interface panel. Turn the main power switch off. Remove the acrylic siding and unplug the battery. Replace the acrylic, cap, and lid. Find the included LiPo battery charger and plug it in using the provided cord. Plug the small white connector on the battery into the larger slot on the charger. The lights should turn red on the charger. Keep the battery plugged in until all three lights turn green, then remove the battery. To reinstall, open up the electronics box the same as before and ensure the power switch is off. Then plug back in the yellow XT60 connector and seal the box. Then switch back on the power switch and use as normal. 
+To replace the battery, open the lid and unscrew the cap on the interface panel. Turn the main power switch off. Remove the acrylic siding on the electronics box and unplug and remove the battery. Replace the acrylic, cap, and lid. Find the included LiPo battery charger and plug it in using the provided cord. Plug the small white connector on the battery into the larger slot on the charger. The lights should turn red on the charger like below. 
+
+![Battery Charging](Img/Charging.jpg)
+
+Keep the battery plugged in until all three lights turn green, then remove the battery. To reinstall, open up the electronics box the same as before and ensure the power switch is off. Then plug back in the yellow XT60 connector to the matching female connector and seal the box. Then switch back on the power switch and use as normal. 
+
+## Adjusting Speaker Volume
+Open the electronics box and find the board. Locate the smaller speaker amp chip connected through four pins on the opposite side of the board from the micro-controller. Get a screw driver and turn the small dial on the speaker amp chip to adjust the volume slightly. 
+
+![Adjustable Volume Control Knob](Img/SpeakerAmpPotent.jpg)
 
 # Updating the Code
 ## Disclaimer!
@@ -37,7 +49,7 @@ One of the main reasons you may want to adjust the code is to test if the delay 
 
 1. Open the Boards Manager from the side bar or **Tools > Board > Board Manager** and search for **Arduino AVR Boards** and click install
 2. Go to either **Tools > Board > Arduino AVR Boards** or the board and port drop down in the top left and search for **Arduino Nano**
-3. Go to the device and remove the screw panel over the electronics and plug into the micro-controller
+3. Go to the device and remove the screw panel and acrylic siding on the electronics box then plug the provided cord into the micro-controller
 4. Ensure the port is set to USB Serial through either the same board and port drop down as step 2 or **Tools > Port**
 5. Press the upload button in the top left corner (second button from the left in below)
 
@@ -55,6 +67,7 @@ One of the main reasons you may want to adjust the code is to test if the delay 
 
 ## Using the Delay Debug Code
 This project comes with another `.ino` file in addition to the main application found at [src/main/DelayDebug/DelayDebug.ino](src/main/DelayDebug/DelayDebug.ino). This is used to give a live readout of the values the code understands the delay dial to be representing depending on the settings and the angle of the dial. These settings are found [here](src/main/EGR101Lib/Settings.h), and will need you to repeat steps 4 and 5 of [section two](#2-install-arduino-ide-and-libraries) as well as reupload the code as described [above](#summary-on-uploading-code)
+
 ## 4. Check the Delay Dial
 
 1. Open and upload `src/main/DelayDebug/DelayDebug.ino` as described above.
@@ -66,9 +79,9 @@ This project comes with another `.ino` file in addition to the main application 
 
 Open [`Settings.h`](src/main/EGR101Lib/Settings.h) in Arduino IDE or a text editor. Change the values, save the file, repeat steps 4 and 5 of [section two](#2-install-arduino-ide-and-libraries) to reimport the library then upload the [Application](src/main/Application/Application.ino) again. The values to look for are the minimum and maximum delay (`minDelaySeconds`, `maxDelaySeconds`) and the delay dial's calibration voltages (`potentMinV`, `potentMaxV`), as well as, to a lesser extent, the duration and frequency of the noise played (`soundDurationMillis`, `soundFrequency`) and the active duration for the solenoid during release (`releaseDurationMillis`).
 
-Only change the calibration voltages if you the minimum and maximum delay printed out by the `delayDebug.ino` sketch does not line up with the minimum and maximum delay configured in the file.
+Only change the calibration voltages if the minimum and maximum delay printed out by the `delayDebug.ino` sketch does not line up with the minimum and maximum delay configured in the file.
 
 All though it is very much advised against changing you can also find the pin assignments in [`EGR101Lib.h`](src/main/EGR101Lib/EGR101Lib.h) if you end up altering the wiring of the circuit itself.
 
 ## Circuit schematic
-[![Circuit Diagram](Img/EGR101Cropped.png)](Schematic/EGR101.pdf)
+[![Circuit Diagram](Img/Schematic.png)](Schematic/EGR101.pdf)
