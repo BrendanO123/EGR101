@@ -6,7 +6,7 @@
 #define delayDialWiperPin A2
 #define delayPotentMosfet 2
 
-#define solenoidMosfet 5
+#define solenoidMosfet 9
 #define speakerHigh 8
 #define speakerMosfet 7
 
