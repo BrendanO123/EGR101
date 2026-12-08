@@ -16,7 +16,7 @@ Keep the battery plugged in until all three lights turn green, then remove the b
 ## Adjusting Speaker Volume
 Open the electronics box and find the board. Locate the smaller speaker amp chip connected through four pins on the opposite side of the board from the micro-controller. Get a screw driver and turn the small dial on the speaker amp chip to adjust the volume slightly. 
 
-![Adjustable Volume Control Knob](Img/SpeakerAmpPotentv1.jpg)
+![Adjustable Volume Control Knob](Img/SpeakerAmpPotent.jpg)
 
 # Updating the Code
 ## Disclaimer!
