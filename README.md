@@ -11,12 +11,7 @@ To replace the battery, open the lid and unscrew the cap on the interface panel.
 
 ![Battery Charging](Img/Charging.jpg)
 
-Keep the battery plugged in until all three lights turn green, then remove the battery. To reinstall, open up the electronics box the same as before and ensure the power switch is off. Then plug back in the yellow XT60 connector to the matching female connector and seal the box. Then switch back on the power switch and use as normal. 
-
-## Adjusting Speaker Volume
-Open the electronics box and find the board. Locate the smaller speaker amp chip connected through four pins on the opposite side of the board from the micro-controller. Get a screw driver and turn the small dial on the speaker amp chip to adjust the volume slightly. 
-
-![Adjustable Volume Control Knob](Img/SpeakerAmpPotent.jpg)
+Keep the battery plugged in until all three lights turn green, then remove the battery. To reinstall, open up the electronics box the same as before and ensure the power switch is off. Then plug back in the yellow XT60 connector to the matching female connector and seal the box. Then switch back on the power switch and use as normal.
 
 # Updating the Code
 ## Disclaimer!
